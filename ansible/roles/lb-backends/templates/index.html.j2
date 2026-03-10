@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ item.title }}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 640px;
+      width: 100%;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #334155;
+    }
+    .badge {
+      background: #22c55e;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    h1 { font-size: 1.5rem; color: #f8fafc; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th {
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      background: #0f172a;
+      color: #64748b;
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td { padding: 0.6rem 0.75rem; border-top: 1px solid #1e293b; }
+    tr:nth-child(even) td { background: #0f172a30; }
+    .key { color: #94a3b8; width: 40%; }
+    .val { color: #38bdf8; font-family: monospace; }
+    .footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #334155;
+      font-size: 0.75rem;
+      color: #475569;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <span class="badge">load-balancer</span>
+      <h1>{{ item.title }}</h1>
+    </div>
+    <table>
+      <tr>
+        <th class="key">Property</th>
+        <th class="val">Value</th>
+      </tr>
+      <tr>
+        <td class="key">Hostname</td>
+        <td class="val">{{ ansible_hostname }}</td>
+      </tr>
+      <tr>
+        <td class="key">Backend port</td>
+        <td class="val">{{ item.port }}</td>
+      </tr>
+      <tr>
+        <td class="key">Instance name</td>
+        <td class="val">{{ item.name }}</td>
+      </tr>
+    </table>
+    <div class="footer">Served by Python http.server &bull; Caddy load balancer &bull; lb.home.lab</div>
+  </div>
+</body>
+</html>

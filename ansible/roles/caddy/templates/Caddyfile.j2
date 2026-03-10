@@ -14,3 +14,8 @@ app2.home.lab {
   tls internal
   reverse_proxy localhost:8890
 }
+
+lb.home.lab {
+  tls internal
+  reverse_proxy localhost:9001 localhost:9002 localhost:9003
+}

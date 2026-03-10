@@ -1,0 +1,16 @@
+---
+lb_backends:
+  - name: lb-1
+    port: 9001
+    dir: /opt/lb/instance-1
+    title: "LB Instance 1"
+  - name: lb-2
+    port: 9002
+    dir: /opt/lb/instance-2
+    title: "LB Instance 2"
+  - name: lb-3
+    port: 9003
+    dir: /opt/lb/instance-3
+    title: "LB Instance 3"
+
+lb_backend_user: www-data

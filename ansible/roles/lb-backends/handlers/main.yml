@@ -1,0 +1,7 @@
+---
+- name: restart lb backends
+  ansible.builtin.systemd:
+    name: "{{ item.name }}-backend"
+    state: restarted
+    daemon_reload: true
+  loop: "{{ lb_backends }}"

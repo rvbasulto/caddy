@@ -1,0 +1,36 @@
+---
+- name: Create lb backend directory
+  ansible.builtin.file:
+    path: "{{ item.dir }}"
+    state: directory
+    owner: "{{ lb_backend_user }}"
+    group: "{{ lb_backend_user }}"
+    mode: "0755"
+  loop: "{{ lb_backends }}"
+
+- name: Deploy lb backend index.html
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ item.dir }}/index.html"
+    owner: "{{ lb_backend_user }}"
+    group: "{{ lb_backend_user }}"
+    mode: "0644"
+  loop: "{{ lb_backends }}"
+
+- name: Deploy lb backend systemd unit
+  ansible.builtin.template:
+    src: backend.service.j2
+    dest: "/etc/systemd/system/{{ item.name }}-backend.service"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ lb_backends }}"
+  notify: "restart lb backends"
+
+- name: Enable and start lb backend service
+  ansible.builtin.systemd:
+    name: "{{ item.name }}-backend"
+    enabled: true
+    state: started
+    daemon_reload: true
+  loop: "{{ lb_backends }}"
