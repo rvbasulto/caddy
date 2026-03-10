@@ -1,0 +1,13 @@
+[Unit]
+Description={{ item.title }} test backend (Python http.server)
+After=network.target
+
+[Service]
+Type=simple
+User={{ test_backend_user }}
+ExecStart=/usr/bin/python3 -m http.server {{ item.port }} --directory {{ item.dir }}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,3 @@
+---
+caddy_caddyfile: /etc/caddy/Caddyfile
+caddy_service_name: caddy

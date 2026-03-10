@@ -1,0 +1,16 @@
+# Managed by Ansible - do not edit manually
+
+whoami.home.lab {
+  tls internal
+  reverse_proxy localhost:8888
+}
+
+app1.home.lab {
+  tls internal
+  reverse_proxy localhost:8889
+}
+
+app2.home.lab {
+  tls internal
+  reverse_proxy localhost:8890
+}

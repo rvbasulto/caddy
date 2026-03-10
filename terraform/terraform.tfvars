@@ -1,0 +1,12 @@
+proxmox_api_url          = "https://pve.local:8006/api2/json"
+proxmox_api_token_id     = "terraform@pve!terraform"
+proxmox_api_token_secret = "18fad535-3e48-4945-af02-be07aeae4b5d"
+proxmox_tls_insecure     = true
+template_name            = "ubuntu-2404-cloudinit-template"
+ssh_public_key           = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ8vMoamjnSjMemAqnX0tw1Bwt4uyvGVprJUWdQsGqIH rvbasulto@OptiPlex"
+vm_hostname              = "caddy-01"
+vm_target_node           = "pve03"
+vm_ip                    = "192.168.1.100"
+vm_cores                 = 2
+vm_memory_mb             = 2048
+vm_disk_gb               = 20

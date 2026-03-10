@@ -1,0 +1,36 @@
+---
+- name: Create backend directory
+  ansible.builtin.file:
+    path: "{{ item.dir }}"
+    state: directory
+    owner: "{{ test_backend_user }}"
+    group: "{{ test_backend_user }}"
+    mode: "0755"
+  loop: "{{ test_backends }}"
+
+- name: Deploy backend index.html
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ item.dir }}/index.html"
+    owner: "{{ test_backend_user }}"
+    group: "{{ test_backend_user }}"
+    mode: "0644"
+  loop: "{{ test_backends }}"
+
+- name: Deploy backend systemd unit
+  ansible.builtin.template:
+    src: backend.service.j2
+    dest: "/etc/systemd/system/{{ item.name }}-backend.service"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ test_backends }}"
+  notify: "restart backends"
+
+- name: Enable and start backend service
+  ansible.builtin.systemd:
+    name: "{{ item.name }}-backend"
+    enabled: true
+    state: started
+    daemon_reload: true
+  loop: "{{ test_backends }}"

@@ -1,0 +1,8 @@
+---
+- name: Configure Caddy reverse proxy
+  hosts: caddy
+  become: true
+  roles:
+    - base
+    - test-backends
+    - caddy

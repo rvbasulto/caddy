@@ -1,0 +1,35 @@
+---
+- name: Add Caddy GPG key
+  ansible.builtin.shell:
+    cmd: >
+      curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key'
+      | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+    creates: /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+
+- name: Add Caddy apt repository
+  ansible.builtin.shell:
+    cmd: >
+      curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt'
+      | tee /etc/apt/sources.list.d/caddy-stable.list
+    creates: /etc/apt/sources.list.d/caddy-stable.list
+
+- name: Install Caddy
+  ansible.builtin.apt:
+    name: caddy
+    state: present
+    update_cache: true
+
+- name: Deploy Caddyfile
+  ansible.builtin.template:
+    src: Caddyfile.j2
+    dest: "{{ caddy_caddyfile }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: reload caddy
+
+- name: Enable and start Caddy
+  ansible.builtin.systemd:
+    name: "{{ caddy_service_name }}"
+    enabled: true
+    state: started

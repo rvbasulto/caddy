@@ -1,0 +1,19 @@
+---
+test_backends:
+  - name: whoami
+    port: 8888
+    dir: /opt/whoami
+    title: "whoami"
+    description: "System information for this VM"
+  - name: app1
+    port: 8889
+    dir: /opt/app1
+    title: "App 1"
+    description: "Test backend application #1"
+  - name: app2
+    port: 8890
+    dir: /opt/app2
+    title: "App 2"
+    description: "Test backend application #2"
+
+test_backend_user: www-data

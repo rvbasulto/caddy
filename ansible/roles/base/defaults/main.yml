@@ -1,0 +1,8 @@
+---
+base_packages:
+  - ca-certificates
+  - curl
+  - gnupg
+  - apt-transport-https
+  - debian-keyring
+  - debian-archive-keyring
